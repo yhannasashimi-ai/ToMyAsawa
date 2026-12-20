@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#05050f" />
+  <title>Infinity · Our Little Universe</title>
+  <meta name="description" content="A little universe made just for us." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∞</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,500&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- NAVIGATION -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo" aria-label="Home">∞</a>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#memories">Memories</a>
+      <a href="#letter">Letter</a>
+      <a href="#forever">Forever</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero__inner">
+        <p class="eyebrow reveal">a little universe, made for</p>
+        <h1 class="hero__title reveal" data-fill="partner">My Minamahal</h1>
+
+        <button class="infinity reveal" id="infinity" aria-label="Tap the infinity for a surprise">
+          <svg viewBox="0 0 240 110" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7dd3fc" />
+                <stop offset="50%" stop-color="#c4b5fd" />
+                <stop offset="100%" stop-color="#f9a8d4" />
+              </linearGradient>
+              <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.5" result="b" />
+                <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <path id="loop" class="infinity__path" filter="url(#glow)" stroke="url(#grad)"
+              d="M 120 55 C 150 12, 214 12, 214 55 C 214 98, 150 98, 120 55 C 90 12, 26 12, 26 55 C 26 98, 90 98, 120 55 Z" />
+            <circle r="4" fill="#fff" filter="url(#glow)">
+              <animateMotion dur="9s" repeatCount="indefinite"><mpath href="#loop" /></animateMotion>
+            </circle>
+          </svg>
+        </button>
+
+        <p class="hero__sub reveal">Together for</p>
+        <div class="counter reveal" id="counter" aria-live="off">
+          <div><b id="cDays">0</b><span>days</span></div>
+          <div><b id="cHours">0</b><span>hours</span></div>
+          <div><b id="cMins">0</b><span>minutes</span></div>
+          <div><b id="cSecs">0</b><span>seconds</span></div>
+        </div>
+        <p class="hero__tag reveal">and counting, beyond the last star ✦</p>
+      </div>
+      <a href="#memories" class="scroll-hint" aria-label="Scroll to memories"><span></span></a>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="section" id="memories">
+      <header class="section__head reveal">
+        <p class="eyebrow">our constellations</p>
+        <h2>Memories</h2>
+        <p class="section__lead">Every photo is a star. Together they make our sky.</p>
+      </header>
+
+      <div class="gallery" id="gallery">
+        <figure class="card reveal" data-caption="Our first star ✦">
+          <img src="assets/photos/photo1.jpg" alt="Us together, photo 1" loading="lazy" />
+          <figcaption>My Man</figcaption>
+        </figure>
+        <figure class="card reveal" data-caption="Little moments">
+          <img src="assets/photos/photo2.jpg" alt="Us together, photo 2" loading="lazy" />
+          <figcaption>My Asawa</figcaption>
+        </figure>
+        <figure class="card reveal" data-caption="Adventures with you">
+          <img src="assets/photos/photo3.jpg" alt="Us together, photo 3" loading="lazy" />
+          <figcaption>My Home</figcaption>
+        </figure>
+        <figure class="card reveal" data-caption="My favorite smile">
+          <img src="assets/photos/photo4.jpg" alt="Us together, photo 4" loading="lazy" />
+          <figcaption>My Bestfriend</figcaption>
+        </figure>
+        <figure class="card reveal" data-caption="Home is wherever you are">
+          <img src="assets/photos/photo5.jpg" alt="Us together, photo 5" loading="lazy" />
+          <figcaption>My Crybaby</figcaption>
+        </figure>
+        <figure class="card reveal" data-caption="To infinity, together">
+          <img src="assets/photos/photo6.jpg" alt="Us together, photo 6" loading="lazy" />
+          <figcaption>My Little Princess</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- LETTER -->
+    <section class="section" id="letter">
+      <header class="section__head reveal">
+        <p class="eyebrow">written under the stars</p>
+        <h2>A Letter For You</h2>
+      </header>
+
+      <article class="letter reveal" id="letterBody">
+        <p class="letter__greet">My Minamahal,</p>
+
+        <p>It's the middle of the night as I write this, that quiet hour when the whole world seems to hold its breath and my thoughts finally get brave enough to speak. I wanted to give you something you could keep forever, not just something you unwrap and set aside. So I built you a tiny universe, a little corner of the sky that belongs only to us. You have always looked up at the stars with such wonder, and somewhere along the way, you became my favorite one.</p>
+
+        <p>Do you remember how it all began? I do. I remember the nervous way my heart behaved, the way time felt strange and slow around you, and how I kept finding excuses to stay a little longer. I didn't know then that an ordinary day could turn into the start of everything. They say the universe is billions of years old, and out of all that time and all that space, it somehow decided that you and I should exist together in the same moment. I will never stop being amazed by that.</p>
+
+        <p>You make me feel like I am enough. That's the simplest way I can say it. With you I don't have to perform or pretend or be anything other than myself, messy days and quiet moods included. You listen like what I say matters, you laugh at my silly jokes, and you hold my hand like it's the most natural thing in the world. Being loved by you feels like coming home to a place I didn't even know I had been looking for.</p>
+
+        <p>I love the little things the most. The way your eyes light up when you talk about the things you love. The way you get lost in space facts and explain them to me with so much excitement that I forget to blink. The soft way you say my name. The comfort of your messages arriving right when I need them. Nobody sees these small moments but us, and yet they are the constellations I navigate by every single day.</p>
+
+        <p>Thank you for being patient with me. Thank you for the days I was tired and you stayed anyway, for the times I doubted myself and you reminded me who I am, for every hug that said what words couldn't. You never made me feel like too much or not enough. You just loved me, steadily and gently, the way gravity holds the moon, without asking for anything in return. I hope you know how much that means to me.</p>
+
+        <p>Sometimes I think about how small we are in this enormous universe, and instead of feeling lost, I feel lucky. Lucky that in a sky with countless stars, I found the one I want to orbit. Scientists say that light from some stars takes millions of years to reach us. Maybe that's what finding you was like. Maybe everything I went through before was just my light traveling across the dark, slowly, patiently, until it finally reached you.</p>
+
+        <p>I'm not perfect, and I know there will be days when we disagree, days when we are tired, days when life gets heavy. But I promise you this: I will always choose you. I will choose you on the easy days and the hard ones, in the bright seasons and the cloudy ones. I will listen, I will learn, I will grow, and I will keep trying to be someone who deserves the way you look at me.</p>
+
+        <p>I dream about our future more than I admit out loud. I imagine quiet evenings under a blanket of stars, a thousand little adventures, trips we haven't taken yet, and inside jokes we haven't made yet. I imagine us growing older and still finding each other's hand in the dark. I don't know exactly what tomorrow holds, but I know that every version of it I want has you standing right beside me.</p>
+
+        <p>I want you to remember something on the days you feel small or tired or unsure. You are loved. Deeply, truly, endlessly. You are so much more than you realize: kind, brilliant, funny, thoughtful, and genuinely beautiful, inside and out. The world is lucky to have you, and I am the luckiest of all, because I get to call you mine. Whatever dreams you carry, I will cheer for every single one of them, loudly, proudly, always.</p>
+
+        <p>I also want to say sorry for the times I forget to say the things I feel. I'm not always good with words, but I am always thinking of you. When I see something funny, you're the first person I want to tell. When something good happens, I want to celebrate it with you. When the day is hard, your voice is the calm I reach for. You have become the center of my world, and I am endlessly grateful.</p>
+
+        <p>There's a symbol I kept coming back to while making this little universe: infinity. It has no beginning and no end, just two loops flowing into each other forever. That's how I feel about us. Two souls, two stories, curving into one endless path. I know nothing in this world is truly infinite, but my love for you is the closest thing I have ever found to it. I will keep loving you long after the last star burns out.</p>
+
+        <p>So here is my promise, written across the stars: I will love you in every season, in every universe, in every version of tomorrow. I will be your safe place, your biggest fan, your best friend, and your partner in every adventure, big or small. Whenever you look up at the night sky, I want you to remember that somewhere, someone is looking up at the very same stars and thinking of you with a full heart.</p>
+
+        <p>Thank you for being you. Thank you for choosing me. Thank you for every laugh, every memory, every moment, and for every one still waiting for us. I love you to the moon and back, past the edges of the galaxy, and then once more beyond that, for infinity.</p>
+
+        <p class="letter__sign">Forever yours,<br /><span data-fill="you">Leana</span> ✦</p>
+      </article>
+    </section>
+
+    <!-- FOREVER -->
+    <section class="section section--end" id="forever">
+      <div class="forever reveal">
+        <div class="forever__symbol" aria-hidden="true">∞</div>
+        <h2>I love you to infinity and beyond</h2>
+        <p>Every time you look up, I'll be looking too.</p>
+        <button class="btn" id="wishBtn" type="button">Make a wish ✦</button>
+        <p class="forever__wish" id="wishText" aria-live="polite"></p>
+      </div>
+      <footer class="footer">made with love, for <span data-fill="partner">My Minamahal</span> · <span id="year"></span></footer>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lightbox__btn lightbox__close" id="lbClose" aria-label="Close">×</button>
+    <button class="lightbox__btn lightbox__prev" id="lbPrev" aria-label="Previous photo">‹</button>
+    <figure class="lightbox__fig">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lightbox__btn lightbox__next" id="lbNext" aria-label="Next photo">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
